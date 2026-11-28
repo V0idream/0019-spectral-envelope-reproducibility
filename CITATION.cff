@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript and the pinned reproducibility snapshot."
+message: "Please cite the manuscript using its Zenodo DOI. Cite this repository when referring to the reproducibility software and pinned snapshot."
 title: "The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues"
 type: software
 authors:
@@ -19,5 +19,6 @@ preferred-citation:
     - family-names: Wang
       given-names: Jiayuan
   year: 2026
-  url: "https://github.com/V0idream/0019-spectral-envelope-reproducibility/blob/main/paper/paper.pdf"
-  notes: "Submitted to Hexagon, 2611.01220v1; under review at last recorded status."
+  doi: "10.5281/zenodo.24620192"
+  url: "https://doi.org/10.5281/zenodo.24620192"
+  notes: "Preprint archived on Zenodo. Submitted to Hexagon as 2611.01220v1; last recorded Hexagon status was under review."
