@@ -2,7 +2,7 @@
 
 **Qirui Zhu（第一作者） · Jiayuan Wang（第二作者、通讯作者）**
 
-[论文 PDF](paper/paper.pdf) · [LaTeX 源码](paper/README.md) · [英文首页](README.md)
+[Zenodo 记录与 DOI](https://doi.org/10.5281/zenodo.24620192) · [论文 PDF](paper/paper.pdf) · [LaTeX 源码](paper/README.md) · [英文首页](README.md)
 
 研究对象为至少两个顶点的有限简单无向连通图。记邻接矩阵与组合拉普拉斯矩阵按重数排列的次大特征值分别为 $\lambda_2(G)$、$\mu_2(G)$。
 
@@ -24,9 +24,9 @@ $$F(t)=\inf\{\mu_2(G):\lambda_2(G)\ge t\},\qquad t\in[0,2],$$
 
 另证明最优强化 $\mu_2^2\ge(8/\sqrt3)\lambda_2+1$ 和非星图的精确平方间隙 $5-2\sqrt5$。Cazenave 原猜想已有 Kramer 的公开证明；本研究重点是联合极值函数及强化结论。
 
-24 页英文稿于北京时间 2026 年 11 月 27 日 23:01:50 提交 Hexagon，编号 **hexagon:2611.01220v1**。最后记录为审核中，未声称通过同行评议。
+24 页英文稿于北京时间 2026 年 11 月 27 日 23:01:50 提交 Hexagon，编号 **hexagon:2611.01220v1**，并已存档于 Zenodo：[DOI 10.5281/zenodo.24620192](https://doi.org/10.5281/zenodo.24620192)。Hexagon 最后记录的状态为审核中，未声称通过同行评议。
 
-[统一数学证明](docs/UNIFIED_PROOF.zh.md) · [反例和勘误](docs/COUNTEREXAMPLES.zh.md) · [文献调查](docs/LITERATURE_NOTES.zh.md) · [复现说明](REPRODUCE.md) · [引用信息](CITATION.cff)
+[Zenodo 记录](https://zenodo.org/records/24620192) · [统一数学证明](docs/UNIFIED_PROOF.zh.md) · [反例和勘误](docs/COUNTEREXAMPLES.zh.md) · [文献调查](docs/LITERATURE_NOTES.zh.md) · [复现说明](REPRODUCE.md) · [引用信息](CITATION.cff)
 
 独立验证代码使用精确特征多项式、根计数与代数区间符号完成有限分类。[原始固定复现版本](https://github.com/V0idream/0019-spectral-envelope-reproducibility/tree/0429292efb836eb0f712994c51bd97b99ef96cfa) 保持不变。
 
