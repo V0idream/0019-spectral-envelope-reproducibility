@@ -1,0 +1,46 @@
+{
+  "title": "Reproducibility Archive for: The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-11-28",
+  "description": "<p>Standalone exact computational reproducibility archive accompanying <em>The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues</em> by Qirui Zhu and Jiayuan Wang (Hexagon preprint <code>hexagon:2611.01220v1</code>; MSC2020: 05C50, 05C35, 05C75).</p><p>For finite simple connected graphs on at least two vertices, the paper determines F(t) = inf{mu_2(G) : lambda_2(G) >= t} for all 0 <= t <= 2 and classifies every minimizer. This archive contains the self-contained SymPy exact verifier (<code>verify_independent.py</code>), reference exact certificate (<code>certificates.json</code>), reference execution log (<code>verify_run.log</code>), Chang-Lin Theorem 1.1 tree census cross-check (<code>crosscheck_chang_lin.py</code>), figure coordinate generator (<code>generate_figures.py</code>), precomputed PGFPlots data (<code>figures/spectral-data.tex</code>), one-command verification runner (<code>reproduce_all.py</code>), and SHA-256 checksum manifest.</p><p><strong>Licensing:</strong> Python source files are licensed under the MIT License (<code>LICENSE-CODE.txt</code>); data, certificates, logs, and documentation are licensed under CC BY 4.0 (<code>LICENSE-DATA.md</code>).</p>",
+  "creators": [
+    {
+      "name": "Zhu, Qirui",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0002-9611-2834"
+    },
+    {
+      "name": "Wang, Jiayuan",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-6038-9961"
+    }
+  ],
+  "keywords": [
+    "spectral graph theory",
+    "Laplacian eigenvalues",
+    "adjacency eigenvalues",
+    "extremal graphs",
+    "exact symbolic verification",
+    "reproducibility",
+    "MSC2020:05C50",
+    "MSC2020:05C35",
+    "MSC2020:05C75"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/abs/2611.01220",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/V0idream/0019-spectral-envelope-reproducibility/tree/0429292efb836eb0f712994c51bd97b99ef96cfa",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Dual-licensed archive: Python code under MIT License (LICENSE-CODE.txt); certificates, logs, figure data, and documentation under CC BY 4.0 (LICENSE-DATA.md). Provenance and AI disclosure: Human contributors directed and organized the research, checked and understood parts of the work, and approved the release; Gemini contributed to mathematical exploration and proof development, ChatGPT supported coordination and review, and Codex independently reconstructed the exact verification and prepared the manuscript."
+}
