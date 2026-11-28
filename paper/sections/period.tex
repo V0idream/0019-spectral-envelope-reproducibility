@@ -1,0 +1,107 @@
+\section{The infinite period-six staircase}\label{sec:period}
+
+Write \(q_A=49/25\), \(q_L=181/50\), and \(q_*=367514/100000\).
+Exact comparisons give \(a(G_4)>q_A\), \(b(G_4)>q_L\),
+and \(q_L>h_5\). Consider \(G\) with \(a(G)>a(G_4)\) and
+\(b(G)<C\). Theorems~\ref{thm:structure} and \ref{thm:transition}
+and Proposition~\ref{prop:bounded} imply that \(G\) is in the
+rooted family and \(b(G)>b(G_4)\).
+
+\begin{lemma}[Dominance comparisons]\label{lem:rules}
+In a hub graph with these spectral bounds, each replacement in
+Table~\ref{tab:rules} increases \(a\) strictly. All decrease \(b\)
+strictly except \(2\PP{1}\to\TT\), which preserves \(b\).
+\end{lemma}
+\begin{proof}
+On \((q_A,2)\) the new total \(r\) minus the old total \(r\)
+is strictly positive for every row, including all ten pairs in
+the last row. On \((q_L,C)\) the old total \(\psi\) minus the
+new one is strictly positive for the strict rules other than
+\(\PP{5}\to\TT\), and is identically zero for \(2\PP{1}\to\TT\).
+In the \(\PP{5}\) rule the sign is positive on \((\rho_5,C)\).
+The response table and Appendix~\ref{sec:appendix} give the
+precise sign tests. For example,
+\begin{align*}
+ \psi_{\CCfour}-2\psi_{\TT}
+ &=\frac{-2(x^2-4x+1)}{(x-1)(x^2-4x+2)},\\
+ \psi_{\CCfive}+\psi_{\PP{3}}-2\psi_{\TT}
+ &=\frac{-(x-3)(x^2-4x+1)(x^2-x-1)}
+ {(x-1)(x^2-3x+1)(x^3-5x^2+6x-1)}.
+\end{align*}
+In the \(\PP{5}\) rule the reduced numerator has constant
+positive sign from \(3.68\) to \(C\). Its denominator divides
+the product of the characteristic polynomials of \(D_{\PP{5}}\)
+and \(D_{\TT}\), and is positive above \(\rho_5\).
+
+Apply Lemma~\ref{lem:rootcomp} at the two \emph{old} second
+eigenvalues. Every new adjacency branch has spectral radius
+at most \(\sqrt3\). No new Laplacian branch has a grounded
+eigenvalue above \(q_L\), so the old \(b\) is still a valid
+comparison point. In particular, any \(\PP{5}\) already present
+satisfies \(b>\rho_5\). Both inertia comparisons therefore give
+the asserted eigenvalue inequalities. The new \(a\) is still
+above \(a(G_4)\). By Theorem~\ref{thm:transition}, the new \(b\)
+is above \(b(G_4)\) as well, so the same comparison is available
+on the next step.
+\end{proof}
+
+\begin{theorem}[Period six and its smallest index]\label{thm:period}
+For each integer \(k\ge4\), the representatives of \(F\) on
+\((a(G_k),a(G_{k+1})]\) are exactly those in Theorem~\ref{thm:main}.
+They are strictly ordered in both second eigenvalues. The asserted
+order fails at \(k=3\). All minimizers are as in that theorem.
+\end{theorem}
+\begin{proof}
+Every replacement strictly decreases the number of branches other
+than \(\TT\). The process therefore reaches a terminal multiset,
+which consists solely of \(\TT\)'s, or contains one additional
+\(\PP{j}\) for \(1\le j\le4\) or one \(\CCfive\).
+For at most four \(\TT\)'s and no extra branch or one \(\PP{j}\),
+the adjacency value is below \(q_A\). With \(\CCfive\) the same
+is true for at most three \(\TT\)'s. It suffices to test the
+largest multiplicity in each of these cases at \(q_A\), since
+adding a \(\TT\) strictly decreases the adjacency complement
+there. Thus the terminal graphs in the range of interest are
+exactly the listed forms, with starting indices as claimed.
+
+For consecutive forms from \(G_k\) through \(G_{k+1}\), the
+responses of the unchanged branches cancel. The new minus old
+adjacency difference is positive on \((q_A,2)\) for each of the
+six rows of Table~\ref{tab:ordered}. For the first five rows the
+new minus old Laplacian difference is positive on \((q_L,C)\).
+The last row is positive on \((q_*,C)\), and full-matrix root
+counts give \(b(G_4+\PP{4})>q_*\). Since adding copies of
+\(\TT\) gives a Laplacian supergraph after padding by isolates,
+\(b(G_k+\PP{4})\ge b(G_4+\PP{4})\) for every \(k\ge4\).
+Starting with \(G_4\), Lemma~\ref{lem:rootcomp} thus gives strict
+ordering of the entire sequence in both coordinates. The rational
+counts \(b(G_3+\PP{4})>3.662>b(G_4)\) show that index \(3\) fails.
+Every \(t<2\) in the tail is covered, by Proposition~\ref{prop:gk}.
+Replacing any graph with \(a\ge t\), \(b<C\) terminates at a listed
+graph with adjacency value at least \(t\) and no larger objective.
+The earliest listed graph with \(a\ge t\) gives the minimum.
+Graphs with \(b\ge C\) have strictly larger objective.
+
+For equality, no strict rule can occur along a replacement
+chain from a minimizing graph, because it gives a feasible graph
+with strictly lower \(b\). Every minimizer is therefore obtained
+by inverse replacements \(\TT\mapsto 2\PP{1}\) of its terminal
+representative. The sign tests in Table~\ref{tab:ties} show that
+on the first five levels one inverse replacement takes the
+adjacency value below the preceding endpoint. On the sixth level
+one such replacement gives
+\[
+ a(G_k+\PP{4})<a(T_{k+1})<a(G_{k+1}),
+\]
+while two take it below the preceding endpoint. Further inverse
+replacements decrease the adjacency response at the tested
+endpoint, so they cannot recover feasibility. All of these
+comparisons take place in \((q_A,2)\). The identity
+\(\psi_{\TT}=2\psi_{\PP{1}}\) preserves the relevant Laplacian
+root for \(T_{k+1}\), with no hidden mode at the comparison
+point. This proves exactly the additional equality range claimed.
+The argument also excludes coincidences of response values at
+an individual algebraic point, because any graph outside the
+weak-replacement possibilities admits a strict improvement
+along its terminating chain.
+\end{proof}

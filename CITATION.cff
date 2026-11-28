@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the pinned reproducibility snapshot."
+title: "The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues"
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Qirui
+  - family-names: Wang
+    given-names: Jiayuan
+repository-code: "https://github.com/V0idream/0019-spectral-envelope-reproducibility"
+url: "https://github.com/V0idream/0019-spectral-envelope-reproducibility"
+license: MIT
+preferred-citation:
+  type: manuscript
+  title: "The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues"
+  authors:
+    - family-names: Zhu
+      given-names: Qirui
+    - family-names: Wang
+      given-names: Jiayuan
+  year: 2026
+  url: "https://github.com/V0idream/0019-spectral-envelope-reproducibility/blob/main/paper/paper.pdf"
+  notes: "Submitted to Hexagon, 2611.01220v1; under review at last recorded status."

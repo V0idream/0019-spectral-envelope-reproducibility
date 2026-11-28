@@ -1,0 +1,73 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,booktabs,array,longtable}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues},
+ pdfsubject={Spectral graph theory},
+ pdfkeywords={adjacency eigenvalues, Laplacian eigenvalues, extremal graphs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\la}{\lambda_2}
+\newcommand{\muTwo}{\mu_2}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CC}{2+\sqrt3}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\CCfour}{\mathsf C_4}
+\newcommand{\CCfive}{\mathsf C_5}
+\newcommand{\PP}[1]{\mathsf P_{#1}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\input{figures/spectral-plots.tex}
+\input{figures/graph-figures.tex}
+\allowdisplaybreaks[2]
+\title[The Exact Joint Spectral Envelope]{The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues}
+\input{author-metadata}
+\subjclass[2020]{Primary 05C50. Secondary 05C35, 05C75.}
+\keywords{adjacency eigenvalues, Laplacian eigenvalues, spectral extremal graphs, exact computation}
+\begin{document}
+\begin{abstract}
+For finite simple connected graphs on at least two vertices, write
+\(\lambda_2\) and \(\mu_2\) for the second-largest adjacency and ordinary
+Laplacian eigenvalues. We determine
+\(F(t)=\inf\{\mu_2(G):\lambda_2(G)\ge t\}\) for all \(0\le t\le2\) and
+classify every minimizer. A double-star staircase accumulates at \(1\).
+Above \(\sqrt3\) there are twenty transition levels followed by an
+infinite sequence of six-level blocks beginning at the smallest possible
+index \(4\). The proof combines a sharp maximum-degree reduction,
+explicit Schur-complement comparisons valid on algebraic intervals,
+and finite certificates based on exact characteristic-polynomial root
+counts. We also obtain the optimal coefficient \(8/\sqrt3\) in a
+quadratic lower bound and the exact gap for nonstars in Cazenave's
+inequality.
+\end{abstract}
+\maketitle
+\raggedbottom
+\input{sections/introduction}
+\input{sections/preliminaries}
+\input{sections/lower}
+\input{sections/structure}
+\input{sections/branches}
+\input{sections/transition}
+\input{sections/period}
+\input{sections/endpoint}
+\input{sections/inequalities}
+\input{sections/certification}
+\input{sections/declarations}
+\appendix
+\input{sections/appendix}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

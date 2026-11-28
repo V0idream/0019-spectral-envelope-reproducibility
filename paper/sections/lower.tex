@@ -1,0 +1,151 @@
+\section{The lower spectral range}\label{sec:lower}
+
+The spectral pairs of \(K_2\) and of a star of order at least
+three are \((-1,0)\) and \((0,1)\), respectively. A connected
+nonstar contains \(P_4\) or a triangle. Indeed a tree with no
+\(P_4\) has diameter at most two, and a cycle is a triangle or
+contains \(P_4\). Since \(b(P_4)=2\) and \(b(K_3)=3\), this proves
+\(F(0)=1\) with exactly the asserted stars.
+
+\begin{proposition}[Double-star levels]\label{prop:stars}
+For \(0<t<1\), set
+\[
+r=\left\lceil\frac{t^2(2-t^2)}{1-t^2}\right\rceil .
+\]
+Then
+\(F(t)=b(S(r,1))\), attained uniquely by \(S(r,1)\). The endpoints
+are \(a_r=a(S(r,1))\), with \(a_0=0\), and the \(r\)th interval
+is \((a_{r-1},a_r]\).
+\end{proposition}
+\begin{proof}
+If \(b(G)<\beta\), then \(K_3\) and \(P_5\) are forbidden
+because \(b(K_3)=3\), \(b(P_5)=\beta\). The only possible cycle
+is \(C_4\). A chord makes a triangle and an external attachment
+gives \(P_5\), so a graph containing a cycle has to be \(C_4\),
+whose second adjacency value is zero. A tree with no \(P_5\)
+is a star or a double star. A double star with at least two leaves
+on both ends contains \(S(2,2)\), with \(b(S(2,2))=3\).
+Thus with \(a(G)>0\) only the double stars \(S(r,1)\) remain.
+
+Compress the \(r\) leaves on one center; the differences of
+those leaves give zero in the adjacency matrix and \(1\) in
+the Laplacian. The remaining quotient matrices, in the order
+of first leaves, first center, second center, and last leaf, are
+\begin{gather*}
+ \begin{pmatrix}0&1&0&0\\ r&0&1&0\\0&1&0&1\\0&0&1&0\end{pmatrix},
+ \\[.35em]
+ \begin{pmatrix}1&-1&0&0\\-r&r+1&-1&0\\0&-1&2&-1\\0&0&-1&1\end{pmatrix}.
+\end{gather*}
+Consequently
+\begin{gather*}
+ a_r^2=\frac{r+2-\sqrt{r^2+4}}2,\qquad b_r=b(S(r,1)),\\
+ p_r(x)=x^3-(r+5)x^2+(3r+7)x-r-3,
+\end{gather*}
+where \(b_r\) is the middle root of \(p_r\).
+The smaller root of \(u^2-(r+2)u+r\) is positive, is strictly
+increasing to \(1\) as \(r\to\infty\), and is at least \(t^2\)
+exactly when \(r(1-t^2)\ge t^2(2-t^2)\). For example, its
+strict increase follows from the expression
+\(2r/(r+2+\sqrt{r^2+4})\).
+Also \(p_r(0)<0\), \(p_r(1)=r\), \(p_r(2)=r-1\), and
+\(p_r(\beta)=-1\). The two smaller roots lie in \((0,1)\)
+and \([2,\beta)\), with \(b_1=2\).
+Since \(p_{r+1}(x)-p_r(x)=-x^2+3x-1>0\) on \([2,\beta)\),
+the middle roots strictly increase. Dividing their equation
+by \(r\) gives \(b_r\to\beta\). The least eligible \(r\)
+therefore gives the unique minimum.
+\end{proof}
+
+\begin{proposition}[The threshold \(1\)]\label{prop:one}
+The value \(F(1)\) is \(\beta\). Its minimizers consist of
+at least two two-edge arms and any number of leaves at one hub.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:stars} excludes \(b<\beta\) when
+\(a\ge1\). Suppose \(b=\beta\) and \(a\ge1\).
+If \(P_5\) were absent, the forbidden-subgraph argument in
+that proposition would still apply and give \(a<1\).
+Take a \(P_5\) with center \(u\). After deleting \(u\), its two
+identical grounded arms have top eigenvalue \(\beta\),
+with a nonzero coupling at \(u\). Their top eigenvectors,
+padded by zeros, span a two-dimensional restriction at \(\beta\).
+Lemma~\ref{lem:eq} gives an eigenvector with opposite coefficients
+on the two arms by the equation at \(u\). On one grounded arm the
+two entries have opposite signs and different absolute values,
+by the matrix \(\left(\begin{smallmatrix}2&-1\\-1&1\end{smallmatrix}\right)\).
+The four nonzero coordinates are therefore distinct. No new edge
+can touch them, except edges already in the initial \(P_5\).
+Every other branch attaches through \(u\).
+
+If another grounded block has an eigenvalue above \(\beta\),
+restrict \(L-\beta I\) to that positive mode, one zero mode
+from an original arm, and \(e_u\). Eliminate the positive mode
+by a congruence. The remaining \(2\) by \(2\) block has a zero
+diagonal entry for the arm and a nonzero off-diagonal coupling,
+so its determinant is negative. There would be two positive
+eigenvalues, a contradiction. Thus every other grounded block
+has radius at most \(\beta\). An internal vertex of degree at
+least two gives \(K_{1,2}\) as a subgraph, of Laplacian radius
+\(3\). A both-marked two-vertex path also has grounded radius
+\(3\). The only other options are single leaves and single-marked
+two-vertex paths. Conversely, deleting the hub of any such
+graph gives at least two adjacency blocks with top value \(1\)
+and two grounded blocks with top value \(\beta\), and none
+above the respective values. Interlacing gives the two
+second eigenvalues exactly.
+\end{proof}
+
+\begin{lemma}[Signed-neighbor bound]\label{lem:signed}
+If \(a(G)>0\), then \(b(G)\ge\lceil a(G)\rceil+1\).
+\end{lemma}
+\begin{proof}
+A second adjacency eigenvector \(y\) has both signs, by
+orthogonality to the positive Perron vector. At a maximal
+positive entry, each same-sign neighbor contributes at most
+that entry and other neighbors contribute nonpositively.
+Thus there are at least \(\lceil a(G)\rceil\) same-sign
+neighbors. Apply the same argument to \(-y\). The graph
+contains two vertex-disjoint stars of this many leaves.
+Their top Laplacian value is repeated in their disjoint union.
+\end{proof}
+
+\begin{proposition}[The six-vertex plateau]\label{prop:plateau}
+For \(1<t\le\sqrt3\), \(F(t)=3\). The seven graph types in
+Table~\ref{tab:plateau} are the minimizers, each on the interval
+\((1,a(G)]\) for its own adjacency endpoint.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:signed} gives the lower bound and \(G_0\)
+attains it even at \(\sqrt3\). For equality with \(a>1\),
+use the two disjoint \(K_{1,2}\)'s provided by that lemma.
+The two top Laplacian vectors of these stars are proportional
+to \((2,-1,-1)\) on each star. Lemma~\ref{lem:eq} shows that
+new edges cannot leave the support of the resulting vector.
+By connectedness its support is the whole graph and hence
+both full stars. There are exactly six vertices. The exact
+certificate enumerates every same-order supergraph of the
+two stars, retaining connected graphs with \(a>1\), \(b=3\),
+and removes repetitions by testing all vertex permutations.
+It gives Table~\ref{tab:plateau}. The last row is \(G_0\),
+with \(a=\sqrt3\); the other rows have smaller endpoints.
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Edges added & Adjacency characteristic polynomial\\
+\midrule
+\(24,25\) & \(x^6-6x^4+6x^2\)\\
+\(23\) & \(x^6-5x^4+5x^2\)\\
+\(25\) & \(x^6-5x^4+6x^2-1\)\\
+\(15,25,45\) & \(x^6-7x^4-2x^3+8x^2+4x\)\\
+\(12,23\) & \(x^6-6x^4-2x^3+7x^2+4x\)\\
+\(25,45\) & \(x^6-6x^4-2x^3+8x^2+4x-1\)\\
+\(12,25,45\) & \(x^6-7x^4-4x^3+11x^2+12x+3\)\\
+\bottomrule
+\end{tabular}
+\caption{The seven plateau types. Each graph also contains the four
+edges \(01,02,34,35\). Its endpoint is the second-largest root of the
+polynomial, with multiplicity.}
+\label{tab:plateau}
+\end{table}

@@ -1,0 +1,39 @@
+\input{figures/spectral-data.tex}
+\newcommand{\SpectralPlots}{%
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.91\linewidth,height=5.0cm,xlabel={$t$},ylabel={$F(t)$},
+ xmin=-.04,xmax=2.04,ymin=.92,ymax=3.83,axis lines=left,
+ tick label style={font=\footnotesize},label style={font=\small},
+ xtick={0,1,1.73205,2},xticklabels={$0$,$1$,$\sqrt3$,$2$}]
+\GlobalSteps
+\addplot[black,only marks,mark=*,mark size=1pt] coordinates
+ {(0,1) (1,2.618034) (2,3.732051)};
+\end{axis}
+\end{tikzpicture}
+\caption{The global envelope. Filled endpoints are included and open endpoints excluded. Only finitely many steps are drawn below \(1\) and \(2\); the missing steps accumulate at the marked limits. Heights and coordinates in the plots are for display.}
+\label{fig:global}
+\end{figure}
+\begin{figure}[p]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.87\linewidth,height=4.65cm,xlabel={$t$},ylabel={$F(t)$},
+ xmin=.84,xmax=1.008,ymin=2.40,ymax=2.633,axis lines=left,
+ tick label style={font=\footnotesize},label style={font=\small},
+ xtick={.85,.9,.95,1},scaled ticks=false]
+\LowSteps
+\addplot[black,only marks,mark=*,mark size=1pt] coordinates {(1,2.618034)};
+\end{axis}
+\end{tikzpicture}\par\medskip
+\begin{tikzpicture}
+\begin{axis}[width=.87\linewidth,height=4.65cm,xlabel={$t$},ylabel={$F(t)$},
+ xmin=1.9608,xmax=1.983,ymin=3.656,ymax=3.708,axis lines=left,
+ tick label style={font=\footnotesize},label style={font=\small},
+ xtick={1.962,1.968,1.974,1.980},scaled ticks=false,
+ xticklabels={$1.962$,$1.968$,$1.974$,$1.980$}]
+\HighSteps
+\end{axis}
+\end{tikzpicture}
+\caption{Local views of the double-star levels \(4\le r\le24\) and the high-spectrum blocks \(4\le k\le8\), with the high panel clipped at the visible right boundary. Both staircases continue beyond the displayed steps.}
+\label{fig:zooms}
+\end{figure}
+}

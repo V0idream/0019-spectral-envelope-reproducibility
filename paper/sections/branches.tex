@@ -1,0 +1,111 @@
+\section{Rooted branches and exact spectral responses}\label{sec:branches}
+
+For a branch \(B\) with indicator \(c\), set
+\begin{align*}
+ r_B(x)&=c^{\mathsf T}(xI-A_B)^{-1}c,\\
+ \ell_B(x)&=c^{\mathsf T}(xI-D_B)^{-1}c,\qquad
+ \psi_B(x)=\frac{\one^{\mathsf T}c+\ell_B(x)}{x}.
+\end{align*}
+For a fixed hub graph, the two scalar Schur complements are
+\begin{align}
+ S_A(x)&=x-\sum_B r_B(x),\notag\\
+ S_L(x)&=x-d(u)-\sum_B\ell_B(x)=x\left(1-\sum_B\psi_B(x)\right).
+ \tag{5.1}\label{eq:schur}
+\end{align}
+The sums include all branches with their multiplicities, and the
+degree is \(d(u)=\sum_B\one^{\mathsf T}c\).
+
+For a real symmetric block matrix \(M\) and a coupling column \(c\),
+the resolvent response is
+\(\sum_{\theta}\|\Pi_\theta c\|^2/(x-\theta)\), with \(\Pi_\theta\)
+orthogonal projection onto the \(\theta\)-eigenspace. Discard zero
+weights and collect repeated poles. The full matrix decomposes into
+the hub coupled to one vector for each distinct pole, and the
+orthogonal eigenspaces of the grounded block sum. Each open gap
+between coupled poles and each exterior interval has exactly one
+coupled root. Indeed the relevant Schur complement has derivative
+\(1+\sum_{\theta}\|\Pi_\theta c\|^2/(x-\theta)^2>0\) and opposite
+signs at the two ends of the interval. An uncoupled mode stays in
+the full spectrum. For repeated poles the multiplicity lost by
+collecting weights also supplies uncoupled eigenvectors.
+
+Tables~\ref{tab:responses} and \ref{tab:hidden} give all responses
+needed for the high branch family. They follow from a determinant
+identity. For \(K=xI-M\),
+\[
+ \det K-\det(K-cc^{\mathsf T})=(\det K)c^{\mathsf T}K^{-1}c.
+\]
+Dividing the block characteristic polynomial by the monic
+reduced denominator gives the factors from modes orthogonal to
+the coupling. The extra two critical branches, which are used
+only at \(t=2\), are included in Table~\ref{tab:critical}.
+Their grounded maximum eigenvalue equals \(C\).
+
+\begin{lemma}[Root comparison]\label{lem:rootcomp}
+Consider a hub graph formed from one \(\BB\) and subcritical
+branches. In the interval \((\sqrt3,2)\), the sign of \(S_A(x)\)
+is negative, zero, or positive according as \(a(G)>x\), \(a(G)=x\),
+or \(a(G)<x\). For \(x\in(181/50,C)\) above every grounded
+eigenvalue of its subcritical branches, the same rule holds for
+\(S_L(x)\) and \(b(G)\). In particular, if \(a(G)>\sqrt3\),
+the second adjacency eigenvalue is the unique coupled root
+in \((\sqrt3,2)\).
+\end{lemma}
+\begin{proof}
+The adjacency block sum has exactly one eigenvalue greater than
+\(x\in(\sqrt3,2)\) and no zero eigenvalue after shifting by \(x\).
+It comes from \(\BB\) at \(2\). Under the stated conditions
+the same holds for the Laplacian block sum, with its single
+eigenvalue at \(C\) from \(\BB\). A symmetric congruence splits
+\(xI-M\) into that shifted block sum and the scalar complement.
+Its negative count is \(1\) plus the scalar negative count,
+and its nullity is the scalar nullity. This proves the signs.
+The top adjacency pole \(2\) is coupled, so the top full
+eigenvalue is strictly bigger than \(2\), the next coupled
+root is strictly below it, and no uncoupled mode is at \(2\).
+Thus \(a(G)<2\). Using the analogous facts at \(C\) also
+gives \(b(G)<C\) for this entire branch family.
+\end{proof}
+
+The \(\CCfive\) branch has a reversal-antisymmetric Laplacian
+factor \(x^2-5x+5\). Its larger root is \(h_5\), which lies
+above the coupled root for one of the graphs in the finite
+transition. For \(\PP{5}\), the largest grounded eigenvalue
+\(\rho_5\) belongs to the reduced denominator and lies in
+\((3.68,3.683)\). All other subcritical grounded eigenvalues
+are below \(181/50=3.62\). If \(\PP{5}\) occurs, the second
+coupled root for \(L\) lies strictly between \(\rho_5\) and \(C\).
+Every uncoupled mode, including duplicates at \(\rho_5\),
+lies at or below \(\rho_5\). In this case \(b(G)>\rho_5\).
+
+\begin{proposition}\label{prop:gk}
+The characteristic polynomials of \(G_k\) are
+\begin{align*}
+p_{A,k}(x)&=(x-1)^k(x+1)^{k+2} Q_k(x),\\
+Q_k(x)&=x^4-2x^3-(2k+4)x^2+(2k+6)x+4k+3,\\
+p_{L,k}(x)&=x(x-3)^{k+2}(x-1)^k R_k(x),\\
+R_k(x)&=x^3-(2k+8)x^2+(8k+17)x-2k-6 .
+\end{align*}
+The two second eigenvalues increase strictly to \(2\) and \(C\),
+respectively, and \(a(G_0)=\sqrt3,\ b(G_0)=3\).
+\end{proposition}
+\begin{proof}
+For the coupled part, split vertices into the hub, the bridge
+vertex at the other end, the latter's two other triangle vertices,
+and all non-hub vertices of the hub triangles. Compression to
+constant coordinates on these four cells yields the displayed
+factors \(Q_k\) and \(xR_k\); the zero-sum directions within
+the cells give the other factors. Equivalently one may multiply
+the Schur complement in \eqref{eq:schur} by all grounded
+block determinants. The values for \(k=0\) follow by factoring
+the two polynomials. Now \(Q_k(\sqrt3)>0\) for \(k>0\), while
+\(Q_k(2)=-1\). Also \(R_k(3)=4k>0\) for \(k>0\), and
+\(R_k(C)=-2\). Thus for \(k\ge1\) the second eigenvalues lie
+strictly between the base values and the respective top poles,
+by the coupled-root rule. Adding a \(\TT\) decreases each
+complement strictly at the old second root. Its responses are
+positive in those intervals. This gives strict increase.
+At any fixed point sufficiently close to the top pole from
+below, adding more copies of \(\TT\) makes the complement
+tend to \(-\infty\); hence the limits are the top poles.
+\end{proof}

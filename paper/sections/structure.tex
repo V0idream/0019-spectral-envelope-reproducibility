@@ -1,0 +1,172 @@
+\section{Structural reduction}\label{sec:structure}
+
+For \(P_n\) the ordinary Laplacian eigenvalues are
+\(2-2\cos(j\pi/n)\), \(0\le j<n\). In particular \(b(P_{12})=C\),
+so \(b(G)<C\) forbids \(P_{12}\) as a subgraph.
+
+\begin{proposition}[Local finiteness]\label{prop:finite}
+Let \(c<C\). The graphs with \(a(G)>\sqrt3\) and \(b(G)\le c\) have
+diameter at most \(10\) and maximum degree at most
+\(D=\lfloor c+2/(C-c)\rfloor\). If such graphs exist, their order is at most
+\(1+D\sum_{i=0}^9(D-1)^i\).
+\end{proposition}
+\begin{proof}
+The forbidden path gives the diameter. Choose a maximum-degree
+vertex \(u\). Interlacing for \(A(G-u)\) gives a component \(J\)
+with adjacency spectral radius greater than \(\sqrt3\).
+We construct a unit vector \(w\) supported on \(J\) with
+\(w^{\mathsf T}L(G)w\ge C\) and both its positive-coordinate sum
+and its negative-coordinate sum of absolute values at most \(\sqrt2\).
+
+If \(J\) contains \(K_{1,3},C_4\), or \(P_6\), take the top
+Laplacian mode of that subgraph and pad by zeros. The same-sign
+sums squared are \(3/4\) for the star and \(1\) for the four-cycle.
+For \(P_6\) the largest mode has opposite coordinates under
+reversal, with three positive and three negative entries. Each sign
+has squared norm \(1/2\), giving a bound \(3/2\). Its eigenvalue is
+\(C\), and the star and four-cycle each have top eigenvalue \(4\).
+Without these subgraphs \(J\) is a path on at most five vertices
+or a triangle or five-cycle. Paths of this order have adjacency
+spectral radius at most \(\sqrt3\), by
+\(2\cos(\pi/(n+1))\). In a cycle choose a vertex joined to \(u\),
+and label it \(0\). In a triangle use the normalized mode
+proportional to \((1+\sqrt3,-1,-1)\) of its single-mark grounded
+block at \(C\). In the five-cycle take
+\(w=(2,-1,1,1,-1)/\sqrt8\) in cyclic order. The one-mark
+quadratic form is \(15/4\), and the required squared sums are
+\(2\) and \(1/2\).
+
+On \(\operatorname{span}(e_u,w)\) the diagonal entries of
+\(L(G)-cI\) are \(d(u)-c\) and at least \(C-c\).
+The off-diagonal square is at most \(2\), since the entry is a
+sum over the neighbors of \(u\) of the coordinates of \(w\),
+up to sign. If \(d(u)>c+2/(C-c)\), this restriction is positive
+definite, contradicting \(b(G)\le c\). The order bound follows
+by counting vertices in successive layers about one vertex.
+\end{proof}
+
+\begin{lemma}\label{lem:deldegree}
+If \(b(G)<C\) and \(d(u)\ge5\), then \(\Delta(G-u)\le2\).
+\end{lemma}
+\begin{proof}
+If \(G-u\) contains a three-leaf star, let \(W\) be its four
+vertices and \(v\) its center. If \(u\) has at most two neighbors in
+\(W\), there are three outside \(W\) and hence two disjoint
+three-leaf stars. If \(u\) has at least three neighbors in \(W\)
+and is adjacent to \(v\), two common leaves and \(uv\) give
+\(K_4-e\). Otherwise \(u\) is joined to all three leaves and at
+least two outside vertices, giving \(K_{2,3}\) with two
+additional leaves at one degree-three vertex. The first two
+forbidden graphs have \(b=4\). The third has \(b>C\) by the
+integer-matrix certificate in Section~\ref{sec:certification}.
+\end{proof}
+
+\begin{lemma}[Grounded branch census]\label{lem:census}
+Among paths on \(1,\ldots,11\) vertices and cycles on \(3,\ldots,11\)
+vertices, with a nonempty marked set, there are \(2450\) rooted
+isomorphism types. Their grounded maximum eigenvalues are below,
+equal to, or above \(C\) for \(8,3,2439\) types, respectively.
+The eight subcritical branches are
+\[
+ \PP{1},\PP{2},\PP{3},\PP{4},\PP{5},\TT,\CCfour,\CCfive .
+\]
+The critical branches are the center-marked three-vertex path,
+the both-end-marked five-vertex path, and \(\BB\).
+Among these eleven only \(\BB\) has adjacency radius
+greater than \(\sqrt3\).
+\end{lemma}
+\begin{proof}
+The automorphisms of a path are identity and reversal, and those of
+a cycle are its dihedral group. Thus enumeration of the nonempty
+bit masks modulo these explicit actions gives precisely the possible
+rooted types, including the one-vertex graph. For every orbit the
+program evaluates the root counts of \(L(B)+\diag(c)\) at \(C\)
+and of \(A(B)\) at \(\sqrt3\) as specified in
+Section~\ref{sec:certification}. A zero at \(C\) is counted with its
+exact multiplicity, which certifies the three critical cases.
+\end{proof}
+
+\begin{proposition}[Bounded maximum degree]\label{prop:bounded}
+If \(\Delta(G)\le4\) and \(b(G)<C\), then \(n\le21\) and
+\(a(G)<4657/2500\). If \(\Delta(G)\le2\) under the same spectral
+condition, then \(a(G)\le\sqrt3\).
+\end{proposition}
+\begin{proof}
+These restrictions hold for every spanning tree except the asserted
+adjacency bound, which is tested on supergraphs. Build trees from
+\(P_2\) by leaf additions subject to \(\Delta\le4\) and the strict
+Laplacian threshold. Removing a leaf preserves both restrictions.
+Every eligible tree has a predecessor; any isomorphism to an
+enumerated predecessor carries the attachment vertex with it.
+For isomorphism rejection, recursively encode the unordered child
+subtrees at the tree center. With two centers use the unordered
+pair of codes of the halves across the center edge. Equality of
+codes is equivalent to isomorphism by recursion. There are \(198\)
+surviving trees, one of order \(21\) and none of order \(22\).
+Any larger eligible tree would have a \(22\)-vertex predecessor.
+
+For each tree representative choose a fixed order of its nonedges.
+The search adds edges in increasing index order and prunes as soon
+as a degree exceeds \(4\) or \(b\ge C\). Every prefix of an eligible
+supergraph satisfies both restrictions, by degree and Laplacian
+monotonicity. Thus every admissible graph appears on at least one
+tree representative, while appearances across representatives
+can repeat. Exact counts on all \(2459\) surviving labeled
+states certify \(a<4657/2500\). If \(\Delta\le2\), the graph is a
+path or cycle of order at most \(11\). Their cosine adjacency
+spectra yield \(a\le\sqrt3\).
+\end{proof}
+
+\begin{theorem}[Sharp joint structure]\label{thm:structure}
+If \(a(G)>\sqrt3\), \(b(G)<C\), and \(\Delta(G)\ge4\), then
+deleting any maximum-degree vertex gives one branch \(\BB\)
+and a multiset of the eight subcritical branches.
+The bound \(4\) is optimal.
+\end{theorem}
+\begin{proof}
+First suppose \(d(u)=\Delta(G)\ge5\). Lemma~\ref{lem:deldegree}
+and the forbidden \(P_{12}\) make every component eligible for
+Lemma~\ref{lem:census}. Interlacing for \(A(G-u)\) gives an
+active component, with adjacency spectral radius greater than
+\(\sqrt3\). Its grounded block reaches or exceeds \(C\).
+There is at most one such block, because two give \(b(G)\ge C\)
+by interlacing. Other blocks must therefore be subcritical.
+
+For a supercritical active component the principal matrix on \(u\)
+and the component has the form
+\[
+ M_B(d)=
+ \begin{pmatrix}d&-c^{\mathsf T}\\-c&D_B\end{pmatrix}.
+\]
+Increasing \(d\) adds a positive semidefinite diagonal term. For
+\(s=8,7,6,5\) test \(M_B(\max(s,\one^{\mathsf T}c))\) against the
+rational threshold \(37321/10000>C\). The count of failed
+exclusions for all supercritical branches and for active branches
+is shown below. A successful exclusion means the second largest
+eigenvalue is strictly above the rational threshold.
+\[
+\begin{array}{c|rrrr}
+ s&8&7&6&5\\ \hline
+ \text{all failures}&0&1&4&13\\
+ \text{active failures}&0&0&0&6
+\end{array}
+\]
+The six active residual branches at \(d=5\), with all multisets of
+subcritical branches of the remaining attachment degree, give \(307\)
+rooted combinations. Direct exact spectral comparison excludes
+all \(307\). The critical active branch is \(\BB\).
+
+For maximum degree \(4\), use the complete finite population
+in Proposition~\ref{prop:bounded}. Of the \(242\) labeled
+states satisfying \(a>\sqrt3\), \(191\) have maximum degree
+\(4\). For every one, the deletion of every maximum-degree
+vertex gives the asserted components. This check examines the
+components, attachment bits, and exact grounded eigenvalue
+counts as in Lemma~\ref{lem:census}.
+For sharpness, take a triangle on \(0,2,3\) and append
+the path \(0,1,4,5,6,7,8\). The tested inequalities are
+\(a>\sqrt3\), \(b<C\). The unique maximum-degree vertex \(0\)
+has degree \(3\), and deletion of it leaves a path on two vertices
+and a path on six. The certificate records the edge list and both
+integer characteristic polynomials.
+\end{proof}

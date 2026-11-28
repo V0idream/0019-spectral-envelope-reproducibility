@@ -1,0 +1,138 @@
+\section{Response and sign certificates}\label{sec:appendix}
+
+For the first table, \(\PP{j}\) joins the hub by one edge at
+an end of the \(j\)-vertex path. The remaining marks are as
+defined in Section~\ref{sec:main}. The \(x\) multiplying
+\(\psi\) in \eqref{eq:schur} is positive on all comparison
+intervals of Section~\ref{sec:period}.
+
+\begin{table}[htbp]\centering\small
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Branch & \(r_B(x)\) & \(\psi_B(x)\)\\
+\midrule
+\(\PP{1}\)& \(\dfrac{1}{x}\)& \(\dfrac{1}{x-1}\)\\
+\(\PP{2}\)& \(\dfrac{x}{x^2-1}\)& \(\dfrac{x-2}{x^2-3x+1}\)\\
+\(\PP{3}\)& \(\dfrac{x^2-1}{x(x^2-2)}\)&
+ \(\dfrac{(x-3)(x-1)}{x^3-5x^2+6x-1}\)\\
+\(\PP{4}\)& \(\dfrac{x(x^2-2)}{x^4-3x^2+1}\)&
+ \(\dfrac{(x-2)(x^2-4x+2)}{(x-1)(x^3-6x^2+9x-1)}\)\\
+\(\PP{5}\)& \(\dfrac{x^4-3x^2+1}{x(x^2-1)(x^2-3)}\)&
+ \(\dfrac{(x^2-5x+5)(x^2-3x+1)}{x^5-9x^4+28x^3-35x^2+15x-1}\)\\
+\(\TT\)& \(\dfrac{2}{x-1}\)& \(\dfrac{2}{x-1}\)\\
+\(\CCfour\)& \(\dfrac{2x}{x^2-2}\)& \(\dfrac{2(x-3)}{x^2-4x+2}\)\\
+\(\CCfive\)& \(\dfrac{2(x-1)}{x^2-x-1}\)& \(\dfrac{2(x-2)}{x^2-3x+1}\)\\
+\(\BB\)& \(\dfrac{x-1}{(x-2)(x+1)}\)& \(\dfrac{x-3}{x^2-4x+1}\)\\
+\bottomrule
+\end{tabular}
+\caption{Responses of the eight subcritical branches and the singly marked triangle.}
+\label{tab:responses}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Branch & Adjacency factor & Grounded Laplacian factor\\
+\midrule
+\(\PP{1},\ldots,\PP{5}\)& \(1\)& \(1\)\\
+\(\TT\)& \(x+1\)& \(x-3\)\\
+\(\CCfour\)& \(x\)& \(x-2\)\\
+\(\CCfive\)& \(x^2+x-1\)& \(x^2-5x+5\)\\
+\(\BB\)& \(x+1\)& \(x-3\)\\
+Center-marked \(P_3\)& \(x\)& \(x-1\)\\
+Both-end-marked \(P_5\)& \(x^2-1\)& \((x-3)(x-1)\)\\
+\bottomrule
+\end{tabular}
+\caption{Uncoupled factors within individual branches. Shared poles can produce further uncoupled modes in the sum.}
+\label{tab:hidden}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Branch & \(r_B(x)\) & \(\psi_B(x)\)\\
+\midrule
+Center-marked \(P_3\)& \(\dfrac{x}{x^2-2}\)&
+ \(\dfrac{x-3}{x^2-4x+1}\)\\
+Both-end-marked \(P_5\)& \(\dfrac{2(x^2-2)}{x(x^2-3)}\)&
+ \(\dfrac{2(x^2-5x+5)}{(x-2)(x^2-4x+1)}\)\\
+\bottomrule
+\end{tabular}
+\caption{Responses of the two critical paths used in the endpoint classification.}
+\label{tab:critical}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Old & New & \(\Delta r>0\) on & \(-\Delta\psi\)\\
+\midrule
+\(\PP{5}\)&\(\TT\)& \((q_A,2)\)& \(>0\) on \((\rho_5,C)\)\\
+\(\CCfour\)&\(2\TT\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\(2\CCfive\)&\(2\TT+\PP{1}\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\(\CCfive+\PP{1}\)&\(\TT+\PP{2}\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\(\CCfive+\PP{2}\)&\(\TT+\PP{3}\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\(\CCfive+\PP{3}\)&\(2\TT\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\(\CCfive+\PP{4}\)&\(2\TT\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\(2\PP{1}\)&\(\TT\)& \((q_A,2)\)& \(0\) identically\\
+\(\PP{i}+\PP{j}\), \(1\le i\le j\le4,\ (i,j)\ne(1,1)\)&
+ \(\TT\)& \((q_A,2)\)& \(>0\) on \((q_L,C)\)\\
+\bottomrule
+\end{tabular}
+\caption{The seventeen dominance rules. Differences use new minus old. The last row comprises nine rules.}
+\label{tab:rules}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Old changed branches & New changed branches & Interval for \(\Delta\psi>0\)\\
+\midrule
+\(\TT\)&\(\CCfive\)&\((q_L,C)\)\\
+\(\CCfive\)&\(\TT+\PP{1}\)&\((q_L,C)\)\\
+\(\PP{1}\)&\(\PP{2}\)&\((q_L,C)\)\\
+\(\PP{2}\)&\(\PP{3}\)&\((q_L,C)\)\\
+\(\PP{3}\)&\(\PP{4}\)&\((q_L,C)\)\\
+\(\PP{4}\)&\(\TT\)&\((q_*,C)\)\\
+\bottomrule
+\end{tabular}
+\caption{Consecutive representatives. For each row \(\Delta r>0\) on \((q_A,2)\).}
+\label{tab:ordered}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Comparison & Positive difference of adjacency responses\\
+\midrule
+Level 1, one inverse replacement & \(2r_{\TT}-r_{\CCfive}-2r_{\PP{1}}\)\\
+Level 2, one inverse replacement & \(r_{\CCfive}-3r_{\PP{1}}\)\\
+Level 3, one inverse replacement & \(r_{\TT}-r_{\PP{1}}-r_{\PP{2}}\)\\
+Level 4, one inverse replacement & \(r_{\TT}+r_{\PP{2}}-2r_{\PP{1}}-r_{\PP{3}}\)\\
+Level 5, one inverse replacement & \(r_{\TT}+r_{\PP{3}}-2r_{\PP{1}}-r_{\PP{4}}\)\\
+Level 6, two inverse replacements & \(r_{\TT}+r_{\PP{4}}-4r_{\PP{1}}\)\\
+Level 6, one inverse vs.\ preceding & \(2r_{\PP{1}}-r_{\PP{4}}\)\\
+Level 6, representative vs.\ one inverse & \(r_{\TT}-2r_{\PP{1}}\)\\
+\bottomrule
+\end{tabular}
+\caption{Equality-range differences on \((q_A,2)\). In the first six rows the preceding level has the larger response. The last two rows use the indicated larger graph.}
+\label{tab:ties}
+\end{table}
+
+For Tables~\ref{tab:rules}--\ref{tab:ties}, the two strict
+sign tests are root freedom of the reduced numerator and
+denominator over the indicated interval and positivity at
+\(x=199/100\) for adjacency or \(x=37/10\) for the Laplacian.
+The exception at the moving pole is treated in the proof of
+Lemma~\ref{lem:rules}. Thus Table~\ref{tab:ordered}, for example,
+certifies the last comparison for every \(k\ge4\) after the single
+lower bound on \(b(G_4+\PP{4})\).
+
+\clearpage
+\section{Spectral plots and graph constructions}\label{sec:figures}
+
+\SpectralPlots
+\GraphFigures
+\clearpage

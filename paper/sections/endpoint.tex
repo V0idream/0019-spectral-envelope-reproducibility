@@ -1,0 +1,63 @@
+\section{The endpoint \(t=2\)}\label{sec:endpoint}
+
+\begin{theorem}\label{thm:two}
+\(F(2)=C\). A graph attains this value if and only if it is
+formed at one hub from at least two copies of \(\BB\) and any
+multiset of branches among the eleven types in Lemma~\ref{lem:census}.
+Every such graph has \(a(G)=2\).
+\end{theorem}
+\begin{proof}
+Suppose \(a(G)\ge2\). Use a second adjacency eigenvector \(y\)
+with both signs. If some maximal positive entry has at least
+three positive neighbors, choose a \(K_{1,3}\) on those four
+positive vertices. Otherwise every maximal positive entry
+has exactly two positive neighbors and the eigenvector
+equation forces equality throughout at these maxima. In this
+case \(a(G)=2\), all positive neighbors of a maximum are
+maxima, and no maximum has a negative neighbor. The maximum
+vertices thus induce a union of cycles. At least one vertex
+of a cycle is adjacent to a zero vertex, by connectedness.
+At that vertex choose a \(K_{1,3}\) whose leaves are its
+two cycle neighbors and that zero neighbor. Apply the same
+construction to \(-y\). The two stars are disjoint or share
+a single zero leaf. In the disjoint case \(b(G)\ge4>C\).
+In the common-leaf case use that leaf \(u\) as hub.
+Deleting it leaves two center-marked \(P_3\)'s, both grounded
+at \(C\). Interlacing gives \(b(G)\ge C\).
+
+Suppose equality holds. Each selected star then came from a
+cycle in its sign-maximal set. Use the top vector on each
+center-marked \(P_3\), with center entry \(1\) and both leaf
+entries \(-1/(C-1)\). Their span in the original shared-leaf
+subgraph has a constant quadratic restriction at \(C\).
+By Lemma~\ref{lem:eq} the coefficients are opposite and
+nonzero, from the equation at \(u\). Among the six support
+vertices, only the two leaves on the same side can have equal
+coordinates. Those leaves each have a further neighbor in
+their sign-maximal cycle. It must be the other leaf. Thus
+the two chosen branches are single-marked triangles, and any
+other vertex can connect to them only through \(u\).
+If an additional grounded block had an eigenvalue \(>C\),
+its positive mode, a coupled zero mode of a triangle and
+\(e_u\) would give two positive eigenvalues of \(L-CI\)
+by the three-dimensional congruence from
+Proposition~\ref{prop:one}.
+
+It remains to identify the additional blocks of radius at most
+\(C\). An internal \(K_{1,3}\) would give radius at least \(4\)
+by padding and adding a nonnegative diagonal. Hence the
+components are paths and cycles. In a component of order at
+least six choose a \(P_6\) subpath containing a marked vertex.
+The Laplacian top mode of \(P_6\), at \(C\), has no zero
+entry. Adding the diagonal mark strictly raises its
+Rayleigh quotient. Such a component is impossible. The
+finite census in Lemma~\ref{lem:census} gives exactly the
+eleven stated types.
+
+Conversely, for any hub graph in the statement, deleting the hub
+leaves at least two critical grounded blocks and every grounded
+eigenvalue is at most \(C\). Interlacing yields \(b=C\).
+The adjacency spectral radii are at most \(2\), since the
+blocks are paths or cycles; the two triangle blocks reach
+\(2\). Interlacing gives \(a=2\).
+\end{proof}

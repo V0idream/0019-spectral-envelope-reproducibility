@@ -1,0 +1,105 @@
+\tikzset{gvertex/.style={circle,fill=black,inner sep=1.25pt},
+ ghub/.style={rectangle,draw,fill=white,inner sep=1.6pt}}
+\newcommand{\V}[1]{\node[gvertex] at #1 {};}
+\newcommand{\PathShape}[1]{%
+ \draw (0,0)--({#1*.63},0);
+ \foreach \j in {1,...,#1}{\V{({\j*.63},0)}}}
+\expandafter\def\csname Shapep1\endcsname{\PathShape{1}}
+\expandafter\def\csname Shapep2\endcsname{\PathShape{2}}
+\expandafter\def\csname Shapep3\endcsname{\PathShape{3}}
+\expandafter\def\csname Shapep4\endcsname{\PathShape{4}}
+\expandafter\def\csname Shapep5\endcsname{\PathShape{5}}
+\newcommand{\Shapet}{\draw (0,0)--(.8,.36)--(.8,-.36)--cycle;
+ \V{(.8,.36)}\V{(.8,-.36)}}
+\newcommand{\Shapeb}{\draw (0,0)--(.72,0);
+ \draw (.72,0)--(1.32,.36)--(1.32,-.36)--cycle;
+ \V{(.72,0)}\V{(1.32,.36)}\V{(1.32,-.36)}}
+\expandafter\def\csname Shapec4\endcsname{%
+ \draw (0,0)--(.55,.37)--(1.18,0)--(.55,-.37)--cycle;
+ \V{(.55,.37)}\V{(1.18,0)}\V{(.55,-.37)}}
+\expandafter\def\csname Shapec5\endcsname{%
+ \draw (0,0)--(.5,.43)--(1.14,.30)--(1.14,-.30)--(.5,-.43)--cycle;
+ \V{(.5,.43)}\V{(1.14,.30)}\V{(1.14,-.30)}\V{(.5,-.43)}}
+\newcommand{\Shapecenter}{\draw (0,0)--(.66,0)--(1.26,.35) (.66,0)--(1.26,-.35);
+ \V{(.66,0)}\V{(1.26,.35)}\V{(1.26,-.35)}}
+\newcommand{\Shapeendpair}{%
+ \draw (0,0)--(.47,.44)--(1.05,.40)--(1.43,0)--(1.05,-.40)--(.47,-.44)--cycle;
+ \V{(.47,.44)}\V{(1.05,.40)}\V{(1.43,0)}\V{(1.05,-.40)}\V{(.47,-.44)}}
+\newcommand{\HubPic}[2][.67]{%
+ \begin{tikzpicture}[scale=#1,baseline=(current bounding box.center)]
+ \foreach \angle/\branch in {#2}{\begin{scope}[rotate=\angle]\csname Shape\branch\endcsname\end{scope}}
+ \node[ghub] at (0,0) {};
+ \end{tikzpicture}}
+\newcommand{\OneBranch}[2]{\shortstack{\strut\HubPic[.79]{0/#1}\\[.4ex]\strut#2}}
+\newcommand{\NamedGraph}[2]{\shortstack{\strut\HubPic{#1}\\[.7ex]\strut#2}}
+\newcommand{\GraphFigures}{%
+\begin{figure}[p]\centering
+\begin{tabular}{@{}cccc@{}}
+\OneBranch{p1}{\(\PP{1}\)} & \OneBranch{p2}{\(\PP{2}\)} &
+\OneBranch{p3}{\(\PP{3}\)} & \OneBranch{p4}{\(\PP{4}\)}\\[1.2ex]
+\OneBranch{p5}{\(\PP{5}\)} & \OneBranch{t}{\(\TT\)} &
+\OneBranch{c4}{\(\CCfour\)} & \OneBranch{c5}{\(\CCfive\)}
+\end{tabular}\par\medskip
+\begin{tabular}{@{}ccc@{}}
+\OneBranch{center}{center-marked \(P_3\)} &
+\OneBranch{endpair}{both-end-marked \(P_5\)} &
+\OneBranch{b}{\(\BB\)}
+\end{tabular}
+\caption{The eight subcritical branches (first two rows) and the three critical branches (bottom row). The square is the common external hub and is omitted from the grounded matrix.}
+\label{fig:branches}
+\end{figure}
+
+\begin{figure}[p]\centering
+\begin{tikzpicture}[scale=.85,baseline=(current bounding box.center)]
+\V{(0,0)}\V{(1,0)}\draw(0,0)--(1,0);
+\foreach \v in {-.65,0,.65}{
+ \draw (0,0)--(-.9,\v) (1,0)--(1.9,\v);
+ \V{(-.9,\v)}\V{(1.9,\v)}
+}
+\node[below] at (.5,-.68) {\(S(r,s)\)};
+\node[below,scale=.8] at (-.9,-.93) {\(r\) leaves};
+\node[below,scale=.8] at (1.9,-.93) {\(s\) leaves};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=.84,baseline=(current bounding box.center)]
+\draw (0,0) circle[radius=.46] (2,0) circle[radius=.46];
+\node at (0,0) {\(K_r\)};\node at (2,0) {\(K_r\)};
+\draw (.46,0)--(1.54,0);\V{(.46,0)}\V{(1.54,0)}
+\node[below] at (1,-.68) {\(B(r,r)\)};
+\end{tikzpicture}\par\bigskip
+\NamedGraph{0/b,120/t,240/p1}{\(H\)}
+\qquad\NamedGraph{0/b,120/t,240/p2}{\(J\)}
+\qquad\NamedGraph{0/b,120/t,240/p3}{\(K\)}
+\caption{General double-star and barbell constructions (top), and the first three high-spectrum minimizers (bottom). The three leaves on each side of the double star illustrate the two free multiplicities.}
+\label{fig:early}
+\end{figure}
+
+\begin{figure}[p]\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Triangle branches at the hub & Extra branch\\
+\midrule
+\(G_k\) & \(k+1\) & none\\
+\(G_{k-1}+\CCfive\) & \(k\) & \(\CCfive\)\\
+\(G_k+\PP{j}\) (\(j=1,2,3,4\)) & \(k+1\) & \(\PP{j}\)\\
+\(G_{k+1}\) & \(k+2\) & none\\
+\bottomrule
+\end{tabular}\par\medskip
+\NamedGraph{0/b,85/t,157/t,239/c5,300/p2}{\(G_1+\CCfive+\PP{2}\)}
+\qquad
+\NamedGraph{0/b,64/t,126/t,184/t,249/c5,310/p2}{\(G_2+\CCfive+\PP{2}\)}\par\bigskip
+\NamedGraph{0/b,105/t,235/t}{\(G_j:\ (j+1)\TT\)}
+\qquad
+\NamedGraph{0/b,92/t,170/p1,250/p1}{\(T_j:\ j\TT+2\PP{1}\)}
+\caption{One \(\BB\) is common to every periodic-stage construction. The middle row shows the two special transition graphs with all branches. The last row compares the tied constructions schematically; the displayed multiplicities give their exact parameter dependence.}
+\label{fig:periodic}
+\end{figure}
+
+\begin{figure}[p]\centering
+\NamedGraph{0/p2,100/p2,225/p1}{\(t=1:\ \ge2\) two-edge arms, any leaves}
+\qquad
+\NamedGraph{0/b,150/b,262/p2}{\(t=2:\ \ge2\) copies of \(\BB\)}
+\caption{Endpoint families. At \(t=2\) any further branches from Figure~\ref{fig:branches} are allowed. The drawings show examples and the labels specify all multiplicities.}
+\label{fig:endpoints}
+\end{figure}
+}

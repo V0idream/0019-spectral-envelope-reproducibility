@@ -1,0 +1,78 @@
+\section{Sharp spectral inequalities}\label{sec:inequalities}
+
+\begin{theorem}\label{thm:sharp}
+For every graph in the stated domain,
+\[
+ b(G)^2\ \ge\ \frac8{\sqrt3}a(G)+1.
+\]
+The coefficient \(8/\sqrt3\) is largest possible and equality
+holds exactly for stars of order at least three and for \(G_0\).
+For a nonstar,
+\[
+ b(G)^2-4a(G)-1\ \ge\ 5-2\sqrt5,
+\]
+with equality exactly for \(P_4\).
+\end{theorem}
+\begin{proof}
+Put \(s=8/\sqrt3\). If \(a\le0\), separate \(K_2\) and the
+other stars, which have the spectral pairs already given.
+Every nonstar has \(b\ge2\). For \(0<a\le a_1\), use \(b\ge2\)
+and \(a_1=(\sqrt5-1)/2\), which gives \(1+sa_1<4\).
+In the next range \(a_1<a\le a_2\), use \(b\ge b_2>9/4\)
+and \(a_2<4/5\). For \(a_2<a\le1\) use
+\(b\ge b_3>121/50\). The two lower bounds on \(b_r\)
+follow by evaluating \(p_2(9/4)\) and \(p_3(121/50)\)
+positively in \((2,\beta)\), and \(a_2^2=2-\sqrt2\).
+In both ranges these bounds give \(b^2>sa+1\).
+For \(1<a\le\sqrt3\), \(b\ge3\), with equality in the
+quadratic inequality possible only at \(G_0\) by
+Proposition~\ref{prop:plateau}. For \(\sqrt3<a\le2\) the first
+transition level already gives \(b>16/5\), and
+\((16/5)^2>1+2s\). For \(a>2\), put \(k=\lceil a\rceil\ge3\);
+then \(b^2\ge(k+1)^2>1+sk\) by Lemma~\ref{lem:signed}.
+The \(G_0\) equality makes \(s\) sharp.
+
+For the nonstar bound, the same intervals give explicit
+lower bounds for \(b^2-4a-1\). At \(0<a\le a_1\) the gap is
+at least \(3-4a_1=5-2\sqrt5\). Equality requires \(b=2\)
+and \(a=a_1\), which forces the first double star \(P_4\).
+The next two intervals give gaps greater than
+\((9/4)^2-4(4/5)-1\) and \((121/50)^2-5\), respectively.
+On \(1<a\le\sqrt3\) the lower bound is \(8-4\sqrt3\);
+on \(\sqrt3<a\le2\) it is strictly larger than
+\((16/5)^2-9\); and for \(a>2\) it is at least
+\(k(k-2)\ge3\). The \(a\le0\) nonstar gap is at least \(3\).
+All these bounds outside the first positive interval exceed
+\(5-2\sqrt5\).
+\end{proof}
+
+For completeness, the signed-neighbor bound gives strictness
+of \(b\ge a+1\) at noninteger \(a>0\). If \(a=k\) is a positive
+integer and \(b=k+1\), the two signed stars and
+Lemma~\ref{lem:eq} force their joint support to be the whole
+graph. Each sign set has \(k+1\) vertices. Sum \(Ay=ky\) over
+the positive set. Its internal contribution is at most \(k\)
+times the sum of the positive entries, and its external
+contribution is strictly negative by connectedness. This is
+impossible. The nonpositive pairs above leave equality in
+the linear bound only for stars, including \(K_2\).
+
+\begin{proposition}\label{prop:gap}
+Along \(B(r,r)\) with \(r\ge2\), the positive linear gap
+\(b-a-1\) tends to zero.
+\end{proposition}
+\begin{proof}
+Zero-sum directions on the non-bridge vertices of each clique
+have adjacency value \(-1\) and Laplacian value \(r\).
+On the four remaining classes, symmetry and antisymmetry
+between the cliques give adjacency quotient blocks
+\(\left(\begin{smallmatrix}r-2&1\\r-1&\pm1\end{smallmatrix}\right)\)
+and Laplacian quotient blocks
+\(\left(\begin{smallmatrix}1&-1\\-(r-1)&r\mp1\end{smallmatrix}\right)\),
+with coordinates ordered as non-bridge then bridge in each
+clique. The resulting second eigenvalues are
+\[
+ b=r,\qquad a=\frac{r-3+\sqrt{r^2+2r-3}}2.
+\]
+In particular \(b-a-1=2/(r+1+\sqrt{r^2+2r-3})\to0\).
+\end{proof}

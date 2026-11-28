@@ -1,0 +1,73 @@
+\section{Exact computational certification}\label{sec:certification}
+
+The computations used in the proof take integer graph matrices,
+rational shifts, or shifts in a real quadratic field as inputs.
+They use no floating-point eigensolver. We describe the root-count
+test and the independent recovery of the finite search populations.
+
+\begin{lemma}[Shifted sign count]\label{lem:descartes}
+If a real monic polynomial \(p\) has only real roots, the number
+of roots strictly above \(q\), with multiplicity, equals the
+number of sign variations of the nonzero coefficients of \(p(q+z)\).
+The smallest nonzero exponent of \(z\) is the multiplicity at \(q\).
+\end{lemma}
+\begin{proof}
+Remove the zero roots of \(p(q+z)\). If its degree is \(m\), Descartes'
+rule applied to this polynomial and its reflection bounds the
+positive and negative root counts by two variation counts.
+The sum of the latter counts is at most \(m\). In fact between
+successive nonzero coefficients the total contribution is at most
+their difference in exponents. The root counts add to \(m\), so
+both bounds are exact.
+\end{proof}
+
+For each symmetric integer matrix the verifier computes its
+characteristic polynomial by Berkowitz's division-free algorithm
+as implemented in SymPy. Horner shifting clears positive
+denominators. A quadratic-field coefficient \(u+v\sqrt d\)
+with opposite summand signs is compared using \(u^2\) and \(dv^2\).
+Thus \(q=1,2,\sqrt3,3,\beta,h_5,C\) and all rational cutoffs in
+the paper are tested without choosing tolerances. For a second
+eigenvalue, a strict upper bound is equivalent to at most one
+root at or above the threshold; a strict lower bound is equivalent
+to at least two roots strictly above it.
+
+To compare two second eigenvalues at unspecified algebraic points,
+bisect a rational spectral bracket by the same count. Disjoint
+isolating intervals decide the sign. For overlapping intervals,
+ensure that each contains just one distinct root of the relevant
+polynomial, then test the intersection for a root of their
+exact polynomial gcd. If no root is shared, further bisection
+separates the two distinct algebraic numbers. When bisection lands
+on the second root itself, compare that rational point directly.
+
+The root count is also used for the component and forbidden-graph
+tests in Section~\ref{sec:structure}. The certificate
+includes the strict degree-three counterexample and the
+rooted shape counts for each maximum-degree class. The
+program checks all translated graph labels on the six-vertex
+plateau using the permutation action of \(S_6\); no isomorphism
+heuristic is used. A tree is represented by its center code, and
+the supergraph recursion and the branch budget use explicit
+monotonicity and ordered extension. The graph-generation proofs
+in Sections~\ref{sec:structure} and \ref{sec:transition}
+fix the scope of every finite calculation.
+
+For the sign calculations in Section~\ref{sec:period},
+reduce each response difference to a rational function. Count
+roots of its numerator and denominator in the specified open
+interval by a Sturm sequence and test one rational sample.
+At an endpoint, take the one-sided sign of each Sturm polynomial
+from the lowest nonzero term in its exact shifted expansion.
+This permits zeros at an omitted endpoint such as \(C\).
+For the exceptional \(\PP{5}\) denominator, the grounded
+characteristic-polynomial divisibility and \(\rho_5\) bound
+supply the sign immediately above the pole. These interval
+certificates are uniform in all branch multiplicities.
+
+A second implementation from the research audit used rational
+symmetric congruence and pivoted inertia on the finite matrices.
+The supplied verifier instead recomputes the determinant
+polynomials and all shifted signs. The paper and the verifier
+give computer-assisted mathematics in the usual sense. The claim
+does not involve verification by a proof-assistant kernel.

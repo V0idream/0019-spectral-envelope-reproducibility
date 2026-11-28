@@ -1,0 +1,102 @@
+\section{Notation and main results}\label{sec:main}
+
+Throughout, a graph is finite, simple, undirected and connected, with
+\(n\ge2\), unless a subgraph or a matrix block is explicitly under
+discussion. The eigenvalues of \(A(G)\) and \(L(G)=D(G)-A(G)\) are ordered
+decreasingly with multiplicity. We abbreviate
+\begin{gather*}
+ a(X)=\lambda_2(X),\qquad b(X)=\mu_2(X),\\
+ \beta=\frac{3+\sqrt5}{2},\qquad C=\CC,\qquad
+ h_5=\frac{5+\sqrt5}{2}.
+\end{gather*}
+For \(t\in[0,2]\) set \(F(t)=\inf\{b(G):a(G)\ge t\}\).
+A level represented by \(X\), after a representative \(Y\), means
+\(F(t)=b(X)\) for \(a(Y)<t\le a(X)\). All assertions of uniqueness
+refer to graph isomorphism.
+
+Let \(S(r,s)\) be the double star whose adjacent centers have \(r\)
+and \(s\) private leaves. Write \(B(r,r)\) for two disjoint \(K_r\)'s
+joined by one bridge. A rooted branch consists of a connected graph
+\(B\) and a nonempty marked subset of its vertices. Form a graph by
+joining each marked vertex to a common hub outside the branches.
+Use \(\PP{j}\) for an end-marked path on \(j\) vertices,
+\(\TT\) for a path on two vertices marked at both ends, and
+\(\BB\) for a triangle with one mark.
+The names \(\CCfour,\CCfive\) denote both-end-marked paths on
+three and four vertices, respectively. Their subscripts are their
+cycle lengths after attaching the hub. Let \(G_k\), \(k\ge0\), have
+one \(\BB\) and \(k+1\) branches of type \(\TT\). Thus \(G_0=B(3,3)\).
+Addition of a named branch always refers to the same hub. Set
+\(T_j=G_{j-1}+2\PP{1}\) for \(j\ge1\).
+
+\begin{theorem}[Exact envelope and all minimizers]\label{thm:main}
+The infimum defining \(F(t)\) is attained for every \(t\in[0,2]\).
+Its values and minimizers are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.69\linewidth}@{}}
+\toprule
+Threshold & Value and minimizers\\
+\midrule
+\(0\) & \(1\), attained by all stars of order at least three\\
+\(0<t<1\) & \(b(S(r,1))\), uniquely, for
+ \(r=\left\lceil t^2(2-t^2)/(1-t^2)\right\rceil\)\\
+\(1\) & \(\beta\), a common hub with at least two two-edge arms and any leaves\\
+\(1<t\le\sqrt3\) & \(3\), with the seven types and cutoffs of Section~\ref{sec:lower}\\
+\(\sqrt3<t\le a(G_4)\) & the twenty levels of Section~\ref{sec:transition}\\
+\(a(G_4)<t<2\) & the six-level blocks of Section~\ref{sec:period}\\
+\(2\) & \(C\), with the branch family of Section~\ref{sec:endpoint}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the finite transition a representative is unique except at a level
+ending at \(a(G_j)\), where \(T_j\) also attains the value up to
+\(a(T_j)\). For each \(k\ge4\), the block on
+\((a(G_k),a(G_{k+1})]\) has representatives in order
+\[
+ G_{k-1}+\CCfive,\quad G_k+\PP{1},\quad G_k+\PP{2},\quad
+ G_k+\PP{3},\quad G_k+\PP{4},\quad G_{k+1}.
+\]
+The first five are unique. In the last level \(T_{k+1}\) also attains
+the value up to \(a(T_{k+1})\). The smallest starting index for
+this recurring order is \(4\).
+\end{theorem}
+
+The proofs below also yield the sharp structural threshold
+\(\Delta\ge4\) when \(a(G)>\sqrt3\) and \(b(G)<C\), and the
+best coefficient in \(\mu_2^2\ge c\lambda_2+1\) for all graphs.
+We first record the matrix facts common to the arguments.
+
+For a real symmetric matrix \(M\), let \(s_i(M)\) denote its \(i\)th
+largest eigenvalue. We use Cauchy interlacing for principal
+submatrices and Courant--Fischer for Rayleigh quotients
+\cite{BrouwerHaemers2012}. In particular,
+\(s_2(M-v)\le s_2(M)\le s_1(M-v)\) whenever the entries exist.
+Adding an edge \(uv\) to a graph adds
+\((e_u-e_v)(e_u-e_v)^{\mathsf T}\) to its Laplacian.
+Padding a subgraph by isolates and applying the min--max principle
+proves Laplacian eigenvalue monotonicity under subgraph inclusion
+at any index of the smaller graph. For adjacency matrices
+we use the corresponding monotonicity only for the largest eigenvalue,
+by a nonnegative Perron vector.
+
+\begin{lemma}[Rayleigh equality]\label{lem:eq}
+Suppose \(H\) is a subgraph of \(G\) on the same vertex set after
+padding by isolates. Suppose \(W\) is two-dimensional and
+\(v^{\mathsf T}L(H)v=b\|v\|^2\) on \(W\). If \(\mu_2(G)=b\), there
+is \(0\ne v\in W\) with \(L(G)v=bv\) and \(v_u=v_w\)
+for every \(uw\in E(G)\setminus E(H)\).
+\end{lemma}
+\begin{proof}
+Choose \(v\in W\) orthogonal to a top eigenvector of \(L(G)\).
+Its Rayleigh quotient for \(L(G)\) is at most \(b\) and at least
+its quotient for \(L(H)\), which is \(b\). Equality on the
+orthogonal complement yields the eigenvector equation. The
+difference of the two quadratic forms is a sum of edge squares.
+\end{proof}
+
+For a branch with indicator column \(c\), the block in the Laplacian
+after deletion of the hub is \(D_B=L(B)+\diag(c)\). The coupling
+column to the hub is \(-c\); the adjacency block instead has
+coupling \(c\). Section~\ref{sec:branches} derives the scalar
+Schur complements and locates the relevant roots.

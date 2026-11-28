@@ -1,0 +1,79 @@
+\section{The finite transition}\label{sec:transition}
+
+Fix \(q=3661371/10^6\). Full-matrix root counts give
+\(b(G_4)<q<C\). Every graph with \(a(G)>\sqrt3\) and \(b(G)\le q\)
+is in the rooted family of Theorem~\ref{thm:structure} or in
+the bounded-degree population of Proposition~\ref{prop:bounded}.
+We independently include all graphs from that population that
+meet the two spectral thresholds.
+
+In the rooted family, \(\PP{5}\) is excluded by interlacing:
+its grounded top eigenvalue exceeds \(q\), so along with the
+grounded eigenvalue \(C\) in \(\BB\) it would give \(b(G)>q\).
+All other subcritical blocks are strictly below \(q\).
+By Lemma~\ref{lem:rootcomp}, \(b(G)\le q\) is equivalent to
+the rational budget
+\begin{equation}
+ \sum_{B\ne\BB}\psi_B(q)\ \le\ 1-\psi_{\BB}(q).
+ \label{eq:budget}
+\end{equation}
+Every cost in the sum is positive. Enumerating the multiplicity
+of each of the seven allowable branch types from zero up to the
+integer part of the remaining budget divided by its cost gives
+all nonnegative solutions without repetition. There are \(795\).
+An exact check shows that all \(795\) have \(b(G)\le b(G_4)\),
+\(773\) of them have \(a(G)>\sqrt3\), and \(570\) have
+\(a(G)>a(G_1)\). This distinction between the budget
+population and joint-threshold populations is used below.
+
+\begin{theorem}[Twenty transition levels]\label{thm:transition}
+On \((\sqrt3,a(G_4)]\) the ordered representatives are the
+four rows below, read from left to right and top to bottom.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Levels & Representatives in order\\
+\midrule
+1--4 & \(G_0+\PP{1},\ G_0+\PP{2},\ G_0+\PP{3},\ G_1\)\\
+5--8 & \(G_1+\PP{1},\ G_1+\PP{2},\ G_1+\PP{3},\ G_2\)\\
+9--14 & \(G_1+\CCfive,\ G_2+\PP{1},\ G_2+\PP{2},\ G_2+\PP{3},
+  \ G_1+\CCfive+\PP{2},\ G_3\)\\
+15--20 & \(G_2+\CCfive,\ G_3+\PP{1},\ G_3+\PP{2},\ G_3+\PP{3},
+  \ G_2+\CCfive+\PP{2},\ G_4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The adjacency and Laplacian second eigenvalues each increase
+strictly along the displayed list. At the level represented by
+\(G_j\) for \(1\le j\le4\), \(T_j\) also attains the same value for
+\(t\) up to its adjacency endpoint \(a(T_j)\), strictly between
+the level's two endpoints. These are the only extra minimizers.
+The first three representatives are also denoted \(H,J,K\)
+in order. No graph with \(b(G)\le b(G_4)\) has \(a(G)>a(G_4)\).
+\end{theorem}
+\begin{proof}
+For each qualifying multiset, build the full integer matrices
+and isolate their second-largest roots. Sort by exact \(b\), grouping
+equal second Laplacian roots by interval isolation and polynomial
+gcd. In each group keep every graph whose \(a\) is greater than
+the largest \(a\) in the strictly earlier groups. A discarded graph
+is feasible only where an earlier group supplies a strictly lower
+objective value. In a retained group the same \(b\) is attained up to
+the largest \(a\), and the other retained graphs have their own
+adjacency endpoints. This procedure gives the displayed representatives
+and four additional minimizers. It handles the hidden value
+\(b(G_1+\CCfive)=h_5\) by using the full Laplacian.
+
+For the remaining graphs the bounded-degree enumeration yields
+\(156\) labeled candidates with \(a>\sqrt3\) and \(b\le q\) after
+deduplicating identical labeled edge lists across tree representatives.
+For each candidate the program finds the first displayed level
+whose adjacency endpoint is at least the candidate's \(a\).
+It checks that the candidate's \(b\) is at least the value
+there. If equal, a degree-filtered exact bijection check identifies
+the candidate with a minimizer already retained at that value.
+No additional endpoint occurs. Graphs with \(b>q\) cannot lower any
+displayed value. The algorithm and exact polynomial comparisons are
+specified in Section~\ref{sec:certification}.
+\end{proof}

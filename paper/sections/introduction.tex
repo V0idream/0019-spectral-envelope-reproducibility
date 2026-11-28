@@ -1,0 +1,48 @@
+\section{Introduction}\label{sec:introduction}
+
+The second-largest adjacency and Laplacian eigenvalues describe different
+features of a graph. A pointwise inequality between the two values gives a
+constraint on the feasible pairs. Computing the lower boundary under an
+adjacency threshold also asks which graphs first attain each Laplacian
+value, which graphs share a value, and how the boundary behaves near a
+spectral limit.
+
+For connected simple graphs, Cazenave obtained the linear bound
+\(\mu_2\ge\lambda_2+1\) and posed the quadratic bound
+\(\mu_2^2\ge4\lambda_2+1\) \cite[Theorem~1 and Conjecture~6(ii)]{Cazenave2026}.
+Kramer proved the quadratic inequality, characterized equality, and
+identified a first nontrivial jump beyond \(\lambda_2(P_4)\)
+\cite[Theorem~1 and Corollary~4]{Kramer2026}. The integer neighbor
+counts in Cazenave's proof give the ceiling form used below.
+
+Descriptions based on a single spectrum provide pertinent structural
+information. Li, Guo and Shiu classified the connected graphs with
+\(\mu_2\le3\) \cite{LiGuoShiu2013}. Wu, Yu and Shu treated a larger
+threshold \cite{WuYuShu2014}. Chang and Lin classified the trees with
+\(\mu_2\le2+\sqrt3\) and identified the trees attaining equality
+\cite[Theorem~1.1 and Corollary~3.2]{ChangLin2025}. We use a separate
+generation argument for the strict, bounded-degree subfamily and its
+supergraphs since the adjacency threshold must also be enforced.
+Grounded Laplacians are standard principal submatrices
+\cite{PiraniSundaram2016}. The coupled and uncoupled modes of such
+matrices are both needed for the present comparison. The limit at \(2\)
+also has a connection to the use of small graph extensions in spectral
+limit point problems \cite{Hoffman1972,Shearer1989}; here both coordinates
+are second-largest eigenvalues and the order comes from joint
+minimization.
+
+Our main result describes the entire lower boundary up to adjacency
+threshold \(2\). The two infinite ranges have different structure.
+Below \(1\) a single increasing double-star parameter indexes the steps.
+Near \(2\) the same six graph constructions recur at successive values
+of a triangle-multiplicity parameter; periodicity refers to these
+constructions, with strictly increasing spectral endpoints. The finite
+transition and the equality analysis show where this recurrence begins.
+The spectral inequalities in Section~\ref{sec:inequalities} are
+consequences of this boundary and the signed-neighbor bound.
+
+The proof uses exact finite computations where graph enumeration or
+univariate sign certification is required. The unbounded quantifiers
+are handled by a spanning-tree reduction, a sharp rooted structure
+reduction, and a finite terminating set of comparisons that applies to
+all multiplicities.
