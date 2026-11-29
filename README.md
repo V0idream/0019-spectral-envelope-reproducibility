@@ -2,7 +2,7 @@
 
 **Qirui Zhu · Jiayuan Wang**
 
-[Zenodo record (DOI)](https://doi.org/10.5281/zenodo.24620192) · [Read the paper (PDF)](paper/paper.pdf) · [LaTeX sources](paper/README.md) · [Reproduce the results](REPRODUCE.md) · [中文介绍](README.zh-CN.md)
+[Paper preprint on Hexagon](https://hexagonmath.org/2611.01220v1) · [Reproducibility archive on Zenodo (DOI)](https://doi.org/10.5281/zenodo.24620192) · [Read the paper (PDF)](paper/paper.pdf) · [LaTeX sources](paper/README.md) · [Reproduce the results](REPRODUCE.md) · [中文介绍](README.zh-CN.md)
 
 ## Overview
 
@@ -24,9 +24,10 @@ The problem originates in Cazenave's spectral inequality, previously proved by A
 
 ## Manuscript
 
-The 24-page manuscript was submitted to Hexagon on 27 November 2026 (15:01:50 UTC), identifier **hexagon:2611.01220v1**, and is archived on Zenodo under [DOI 10.5281/zenodo.24620192](https://doi.org/10.5281/zenodo.24620192). The last recorded authenticated Hexagon status was *under review*. The reserved [Hexagon record](https://hexagonmath.org/abs/2611.01220) may not yet be publicly accessible. This repository provides the author-approved manuscript under CC BY 4.0. Submission and computational verification do not constitute external peer review.
+The 24-page manuscript was submitted to Hexagon on 27 November 2026 (15:01:50 UTC), identifier **hexagon:2611.01220v1**. The last recorded authenticated Hexagon status was *under review*. The manuscript is publicly available as a preprint at [Hexagon](https://hexagonmath.org/2611.01220v1). The Zenodo DOI below identifies the companion reproducibility software archive, not the manuscript itself. Submission and computational verification do not constitute external peer review.
 
-- [Zenodo record and DOI](https://zenodo.org/records/24620192)
+- [Hexagon preprint record](https://hexagonmath.org/2611.01220v1)
+- [Zenodo reproducibility archive (software DOI 10.5281/zenodo.24620192)](https://zenodo.org/records/24620192)
 - [Submitted PDF](paper/paper.pdf)
 - [Hexagon TeX ZIP](paper/hexagon_submission.zip)
 - [arXiv-compatible archive](paper/arxiv_submission.tar.gz) (prepared, not submitted)
@@ -47,6 +48,6 @@ Use CPython 3.12.10 and pinned dependencies. See [REPRODUCE.md](REPRODUCE.md) fo
 
 ## Citation and provenance
 
-See [CITATION.cff](CITATION.cff). The preferred citation identifies the manuscript through its Zenodo DOI; cite this repository separately when referring to the reproducibility software and pinned snapshot. Human contributors directed and organized the research and reported understanding parts of it. Gemini contributed mathematical exploration and proof development; ChatGPT contributed coordination, counterexample search and review; Codex independently reconstructed the exact verification, audited and revised arguments, and prepared the paper. No human line-by-line verification of every proof or proof-assistant kernel formalization is claimed.
+See [CITATION.cff](CITATION.cff). Cite the manuscript using its Hexagon preprint record; cite the Zenodo DOI when referring to the reproducibility software archive. Human contributors directed and organized the research and reported understanding parts of it. Gemini contributed mathematical exploration and proof development; ChatGPT contributed coordination, counterexample search and review; Codex independently reconstructed the exact verification, audited and revised arguments, and prepared the paper. No human line-by-line verification of every proof or proof-assistant kernel formalization is claimed.
 
 Python code: [MIT](LICENSE-CODE.txt). Manuscript, original data and explanatory materials: [CC BY 4.0](LICENSE-DATA.md). Third-party references retain their rights.
